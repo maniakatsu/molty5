@@ -1,12 +1,14 @@
 FROM python:3.11-slim
 
-# Install requirements terlebih dahulu untuk caching layer
+# Set folder kerja di dalam server
 WORKDIR /app
+
+# Copy daftar library dan install
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy semua file ke dalam container
+# PENTING: Copy SEMUA file dari GitHub ke dalam folder /app
 COPY . .
 
-# Jalankan script utama
+# Jalankan script dengan mode unbuffered (-u) agar log muncul real-time
 CMD ["python", "-u", "main.py"]
