@@ -3,6 +3,11 @@ builder = "dockerfile"
 dockerfilePath = "Dockerfile"
 
 [deploy]
+# Memastikan Railway mencari main.py di root
 startCommand = "python main.py"
 restartPolicyType = "ON_FAILURE"
 restartPolicyMaxRetries = 10
+
+[deploy.healthcheck]
+# Bypass pengecekan port karena ini adalah BOT, bukan web
+enabled = false
